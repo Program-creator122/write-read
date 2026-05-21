@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Responsive Educational Car Reading Game</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    background:black;
+}
+
+/* ================= BACKGROUND ================= */
+
+.background{
+    position:relative;
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+
+    background:
+    linear-gradient(
+        135deg,
+        #4facfe,
+        #00f2fe,
+        #43e97b
+    );
+
+    animation:bgAnimation 8s linear infinite;
+}
+
+@keyframes bgAnimation{
+    0%{
+        filter:hue-rotate(0deg);
+    }
+
+    100%{
+        filter:hue-rotate(360deg);
+    }
+}
+
+/* ================= CONTAINER ================= */
+
+.container{
+    position:absolute;
+
+    top:10px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:95%;
+    max-width:1000px;
+
+    padding:15px;
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,0.15);
+
+    backdrop-filter:blur(10px);
+
+    z-index:10;
+
+    color:white;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:15px;
+    font-size:clamp(24px,4vw,40px);
+}
+
+/* ================= INPUT ================= */
+
+.input-area{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    font-size:clamp(18px,3vw,24px);
+    margin-bottom:10px;
+}
+
+textarea{
+    width:100%;
+    height:120px;
+
+    resize:none;
+
+    border:none;
+
+    border-radius:12px;
+
+    padding:15px;
+
+    font-size:16px;
+}
+
+/* ================= PRESENTED TEXT ================= */
+
+.text-display{
+    position:relative;
+
+    width:100%;
+    max-width:600px;
+
+    height:180px;
+
+    margin:auto;
+
+    overflow:hidden;
+
+    border-radius:15px;
+
+    background:rgba(0,0,0,0.4);
+
+    padding:20px;
+}
+
+.paragraph{
+    position:absolute;
+
+    width:100%;
+
+    left:0;
+
+    top:180px;
+
+    color:#ffe066;
+
+    font-size:clamp(18px,3vw,30px);
+
+    line-height:1.6;
+
+    font-weight:bold;
+
+    text-align:center;
+
+    padding:0 10px;
+}
+
+/* ================= ROAD ================= */
+
+.road{
+    position:absolute;
+
+    bottom:0;
+
+    width:100%;
+    height:35%;
+
+    background:#333;
+
+    overflow:hidden;
+}
+
+.road-lines{
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    background-image:
+    repeating-linear-gradient(
+        to bottom,
+        white 0px,
+        white 40px,
+        transparent 40px,
+        transparent 80px
+    );
+
+    animation:roadMove 0.5s linear infinite;
+}
+
+@keyframes roadMove{
+    from{
+        transform:translateY(0);
+    }
+
+    to{
+        transform:translateY(80px);
+    }
+}
+
+.left-border,
+.right-border{
+    position:absolute;
+
+    top:0;
+
+    width:15px;
+    height:100%;
+
+    background:yellow;
+}
+
+.left-border{
+    left:0;
+}
+
+.right-border{
+    right:0;
+}
+
+/* ================= CAR ================= */
+
+.car{
+    position:absolute;
+
+    width:clamp(60px,10vw,90px);
+    height:clamp(100px,18vw,150px);
+
+    background:red;
+
+    bottom:70px;
+    left:45%;
+
+    border-radius:15px;
+
+    z-index:5;
+
+    transition:0.05s;
+}
+
+.car::before{
+    content:"";
+
+    position:absolute;
+
+    width:55%;
+    height:20%;
+
+    background:#bde0fe;
+
+    top:15%;
+
+    left:22%;
+
+    border-radius:5px;
+}
+
+.wheel{
+    position:absolute;
+
+    width:12px;
+    height:25px;
+
+    background:black;
+
+    border-radius:5px;
+}
+
+.w1{
+    left:-6px;
+    top:20px;
+}
+
+.w2{
+    right:-6px;
+    top:20px;
+}
+
+.w3{
+    left:-6px;
+    bottom:20px;
+}
+
+.w4{
+    right:-6px;
+    bottom:20px;
+}
+
+/* ================= INSTRUCTIONS ================= */
+
+.instructions{
+    margin-top:15px;
+
+    text-align:center;
+
+    font-size:clamp(14px,2vw,20px);
+}
+
+/* ================= MOBILE CONTROLS ================= */
+
+.mobile-controls{
+    position:absolute;
+
+    bottom:20px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    z-index:20;
+
+    display:none;
+
+    gap:10px;
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+}
+
+.mobile-controls button{
+    width:60px;
+    height:60px;
+
+    border:none;
+    border-radius:50%;
+
+    background:white;
+
+    font-size:24px;
+
+    cursor:pointer;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+    .container{
+        top:5px;
+        padding:10px;
+    }
+
+    textarea{
+        height:90px;
+    }
+
+    .text-display{
+        height:140px;
+    }
+
+    .road{
+        height:40%;
+    }
+
+    .mobile-controls{
+        display:flex;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background" id="background">
+
+    <div class="container">
+
+        <h1>🚗 Educational Reading Game</h1>
+
+        <div class="input-area">
+
+            <label for="userText">
+                Enter Educational Paragraph
+            </label>
+
+            <textarea
+            id="userText"
+            placeholder="Write educational text here..."></textarea>
+
+        </div>
+
+        <div class="text-display">
+
+            <div
+            class="paragraph"
+            id="paragraph">
+            </div>
+
+        </div>
+
+        <div class="instructions">
+            Use Arrow Keys or Touch Controls
+        </div>
+
+    </div>
+
+    <!-- ROAD -->
+
+    <div class="road">
+
+        <div class="road-lines"></div>
+
+        <div class="left-border"></div>
+
+        <div class="right-border"></div>
+
+    </div>
+
+    <!-- CAR -->
+
+    <div class="car" id="car">
+
+        <div class="wheel w1"></div>
+        <div class="wheel w2"></div>
+        <div class="wheel w3"></div>
+        <div class="wheel w4"></div>
+
+    </div>
+
+    <!-- MOBILE BUTTONS -->
+
+    <div class="mobile-controls">
+
+        <button onclick="moveCar('left')">⬅️</button>
+        <button onclick="moveCar('up')">⬆️</button>
+        <button onclick="moveCar('down')">⬇️</button>
+        <button onclick="moveCar('right')">➡️</button>
+
+    </div>
+
+</div>
+
+<script>
+
+/* ================= TEXT SYSTEM ================= */
+
+const userText =
+document.getElementById("userText");
+
+const paragraph =
+document.getElementById("paragraph");
+
+userText.addEventListener("input", () => {
+
+    paragraph.textContent =
+    userText.value;
+
+});
+
+let textY = 180;
+
+function moveText(){
+
+    textY -= 1.2;
+
+    paragraph.style.top =
+    textY + "px";
+
+    if(textY < -paragraph.offsetHeight){
+
+        textY = 180;
+    }
+
+    requestAnimationFrame(moveText);
+}
+
+moveText();
+
+/* ================= CAR SYSTEM ================= */
+
+const car =
+document.getElementById("car");
+
+let carX =
+window.innerWidth * 0.45;
+
+let carY =
+window.innerHeight - 220;
+
+const speed = 15;
+
+function updateCar(){
+
+    if(carX < 20){
+        carX = 20;
+    }
+
+    if(carX >
+        window.innerWidth - car.offsetWidth - 20){
+
+        carX =
+        window.innerWidth - car.offsetWidth - 20;
+    }
+
+    if(carY < 80){
+        carY = 80;
+    }
+
+    if(carY >
+        window.innerHeight - car.offsetHeight - 20){
+
+        carY =
+        window.innerHeight - car.offsetHeight - 20;
+    }
+
+    car.style.left =
+    carX + "px";
+
+    car.style.top =
+    carY + "px";
+}
+
+document.addEventListener(
+"keydown",
+(e) => {
+
+    moveCar(e.key.replace("Arrow","").toLowerCase());
+
+});
+
+function moveCar(direction){
+
+    if(direction === "left"){
+        carX -= speed;
+    }
+
+    if(direction === "right"){
+        carX += speed;
+    }
+
+    if(direction === "up"){
+        carY -= speed;
+    }
+
+    if(direction === "down"){
+        carY += speed;
+    }
+
+    updateCar();
+}
+
+updateCar();
+
+/* ================= BACKGROUND ================= */
+
+const background =
+document.getElementById("background");
+
+let hue = 0;
+
+function animateBackground(){
+
+    hue += 0.3;
+
+    background.style.filter =
+    `hue-rotate(${hue}deg)`;
+
+    requestAnimationFrame(
+        animateBackground
+    );
+}
+
+animateBackground();
+
+</script>
+
+</body>
+</html>
